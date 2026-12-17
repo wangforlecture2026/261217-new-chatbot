@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 챗봇</title>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 10Q2 3 9 3H23Q30 3 30 10V18Q30 25 23 25H14L6 30V24Q2 23 2 18Z"/><path stroke="white" stroke-width="3" d="M10 14h.1M16 14h.1M22 14h.1"/></svg>AI 챗봇</strong>
+    <span id="status" role="status" aria-label="API 상태">연결 미확인</span>
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>대화 초기화</button>
+  </header>
+  <main>
+    <section id="welcome">
+      <svg class="cat" viewBox="0 0 128 80" aria-hidden="true">
+        <g fill="#202020" stroke="none">
+          <path d="M28 58V30h4V10h4V6h8v4h4v4h4v4h24v-4h4v-4h4V6h8v4h4v20h4v28h-4v8h-8v4H40v-4h-8v-8Z"/>
+          <path fill="#fff" d="M32 54V34h4V10h8v4h4v4h4v4h24v-4h4v-4h4v-4h8v24h4v24h-4v4h-8v4H44v-4h-8v-4h-4Z"/>
+          <path fill="#ccc" d="M40 18h4v4h4v4h-8ZM88 18h-4v4h-4v4h8ZM40 50h10v4H40ZM78 50h10v4H78Z"/>
+          <path d="M46 36h6v10h-6ZM76 36h6v10h-6ZM54 48h4v4h4v-4h4v4h4v-4h4v4h-4v4h-4v-4h-4v4h-4v-4h-4ZM20 46h12v4H20ZM20 58h8v4h-8ZM96 46h12v4H96ZM100 58h8v4h-8Z"/>
+          <path d="M12 18h4v6h6v4h-6v6h-4v-6H6v-4h6ZM112 8h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/>
+        </g>
+      </svg>
+      <h1>무엇이 궁금하세요?</h1>
+      <p>질문을 보내면 핵심만 3~5문장으로 답해 드려요.</p>
+      <div id="examples">
+        <button><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4M9 15c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8"/></svg>API가 뭐야?</button>
+        <button><svg viewBox="0 0 24 24"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>JSON 예시 보여줘</button>
+        <button><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></svg>공부 팁 알려줘</button>
+      </div>
+    </section>
+    <section id="chat" role="log" aria-label="대화 내용"></section>
+  </main>
+  <footer>
+    <form>
+      <textarea rows="1" aria-label="메시지" placeholder="메시지를 입력하세요" required></textarea>
+      <button id="send" aria-label="전송"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+    </form>
+    <small>Enter로 전송 · Shift + Enter로 줄바꿈</small>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

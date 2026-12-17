@@ -1,0 +1,65 @@
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: #202020;
+  font-family: system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+header, strong, button, form, #examples, #status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header { padding: 18px 4%; border-bottom: 1px solid #eee; gap: 24px }
+strong { margin-right: auto; font-size: 20px }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8 }
+strong svg { width: 31px; height: 31px }
+#status { font-size: 14px; color: #666 }
+#status::before { content: ''; width: 8px; height: 8px; background: #aaa; border-radius: 50% }
+button {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: white;
+  cursor: pointer;
+  border: 1px solid #dedede;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+button:hover { background: #f5f5f5 }
+#reset { padding: 9px 13px; border-radius: 9px }
+#reset svg { width: 16px }
+main { overflow: auto; display: flex; flex-direction: column }
+#welcome { margin: auto; text-align: center; padding: 24px 8px }
+.cat { width: 124px; height: auto }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.055em; margin: 16px 0 10px }
+p { margin: 0; color: #737373 }
+#examples { margin-top: 34px; flex-wrap: wrap; justify-content: center }
+#examples button { border-radius: 30px }
+#chat, footer { width: min(92%, 780px); margin-inline: auto }
+#chat:not(:empty) { padding: 30px 0 }
+#chat div { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; margin-bottom: 22px }
+.user { margin-left: auto; width: fit-content; max-width: 85%; background: #f3f3f3; padding: 10px 18px; border-radius: 20px }
+.assistant::before { content: 'AI 챗봇'; display: block; font-weight: 700; margin-bottom: 6px }
+.error { text-align: center; color: #555 }
+footer { padding: 12px 0 26px; text-align: center }
+form { border: 1px solid #d6d6d6; padding: 14px 15px 14px 23px; border-radius: 26px; box-shadow: 0 4px 18px #0000000b }
+form:focus-within { border-color: #888 }
+textarea { flex: 1; min-width: 0; resize: none; border: none; outline: none; font: inherit; line-height: 24px; max-height: 20dvh; padding: 0 }
+#send { background: #202020; color: white; padding: 11px; border: none; border-radius: 50% }
+#send svg { width: 22px; height: 22px }
+#send:hover { background: #444 }
+#send:disabled { opacity: .5; cursor: wait }
+small { display: block; color: #777; margin-top: 14px; font-size: 12px }
+@media(max-width: 560px) {
+  header, strong, #reset, #status { gap: 5px }
+  strong { font-size: 16px }
+  strong svg { width: 24px }
+  #status, #reset, #examples button { font-size: 12px }
+  #reset, #examples button { padding: 8px }
+  p { font-size: 14px }
+  footer { padding-bottom: 14px }
+}
